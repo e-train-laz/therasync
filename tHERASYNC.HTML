@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TherapySync - Marketing Pitch Deck</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+        
+        .deck-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .slide {
+            background: white;
+            min-height: 100vh;
+            margin-bottom: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+        }
+        
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        h1 {
+            font-size: 48px;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        h2 {
+            font-size: 36px;
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        h3 {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        p {
+            font-size: 20px;
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .stress-illustration {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .stress-card {
+            background: #fef2f2;
+            border: 2px solid #ef4444;
+            border-radius: 15px;
+            padding: 25px;
+            position: relative;
+        }
+        
+        .stress-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+        }
+        
+        .process-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .process-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .process-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px;
+            background: #f0f4f8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #667eea;
+        }
+        
+        .arrow {
+            position: absolute;
+            top: 50px;
+            right: -40px;
+            width: 80px;
+            height: 2px;
+            background: #667eea;
+        }
+        
+        .arrow::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: -5px;
+            width: 0;
+            height: 0;
+            border-left: 12px solid #667eea;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .benefit-card {
+            background: linear-gradient(135deg, #667eea10, #764ba210);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid #667eea30;
+        }
+        
+        .metric {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px 60px;
+            font-size: 24px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 40px;
+            display: inline-block;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .workflow-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .workflow-column {
+            position: relative;
+        }
+        
+        .workflow-title {
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .old-workflow {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+        
+        .new-workflow {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+        
+        .timeline-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .old-dot {
+            background: #ef4444;
+        }
+        
+        .new-dot {
+            background: #22c55e;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 10px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 20px);
+        }
+        
+        .old-line {
+            background: #ef444450;
+        }
+        
+        .new-line {
+            background: #22c55e50;
+        }
+        
+        @media print {
+            .slide {
+                break-after: page;
+                margin-bottom: 0;
+            }
+        }
+        
+        .slide-1 {
+            background: linear-gradient(135deg, white 60%, #667eea10);
+        }
+        
+        .contact-info {
+            position: absolute;
+            bottom: 40px;
+            left: 60px;
+            color: #718096;
+        }
+    </style>
+</head>
+<body>
+    <div class="deck-container">
+        
+        <!-- Slide 1: Title Slide -->
+        <div class="slide slide-1">
+            <div class="slide-number">1</div>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="white">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+                        <path d="M2 17L12 22L22 17" stroke="white" stroke-width="2" fill="none"/>
+                        <path d="M2 12L12 17L22 12" stroke="white" stroke-width="2" fill="none"/>
+                    </svg>
+                </div>
+                <span style="font-size: 36px; font-weight: bold; color: #2d3748;">TherapySync</span>
+            </div>
+            
+            <h1 style="font-size: 56px; line-height: 1.2; margin-bottom: 30px;">
+                Eliminate 95% of Documentation Time<br>
+                <span style="color: #667eea;">Transform Your Therapy Practice</span>
+            </h1>
+            
+            <p style="font-size: 24px; color: #4a5568;">
+                The Complete Practice Management Platform that Bridges<br>
+                Therapy Agencies and School Districts in New Jersey
+            </p>
+            
+            <div style="margin-top: 60px;">
+                <p style="font-size: 18px;">
+                    <strong>50+ Agencies</strong> | <strong>5,000+ Therapists</strong> | <strong>100% Compliant</strong>
+                </p>
+            </div>
+            
+            <div class="contact-info">
+                <p style="font-size: 16px;">www.therapysync.com | support@therapysync.com | (973) 555-0100</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide">
+            <div class="slide-number">2</div>
+            <h2>The Daily Struggle: Current Reality for Therapists</h2>
+            <p style="font-size: 22px; color: #e53e3e;">Every therapist loses 2-3 hours daily to administrative chaos</p>
+            
+            <div class="stress-illustration">
+                <div class="stress-card">
+                    <div class="stress-icon">
+                        <svg viewBox="0 0 100 100" fill="#ef4444">
+                            <circle cx="50" cy="30" r="20"/>
+                            <rect x="30" y="45" width="40" height="30" rx="5"/>
+                            <rect x="20" y="55" width="10" height="20" rx="5"/>
+                            <rect x="70" y="55" width="10" height="20" rx="5"/>
+                            <path d="M35 20 Q50 10, 65 20" stroke="#ef4444" stroke-width="2" fill="none"/>
+                            <circle cx="42" cy="28" r="2" fill="white"/>
+                            <circle cx="58" cy="28" r="2" fill="white"/>
+                            <path d="M40 38 Q50 35, 60 38" stroke="white" stroke-width="2" fill="none"/>
+                            <!-- Stack of papers -->
+                            <rect x="10" y="80" width="30" height="5" fill="#ef4444" opacity="0.7"/>
+                            <rect x="8" y="85" width="30" height="5" fill="#ef4444" opacity="0.5"/>
+                            <rect x="6" y="90" width="30" height="5" fill="#ef4444" opacity="0.3"/>
+                            <!-- Another stack -->
+                            <rect x="60" y="80" width="30" height="5" fill="#ef4444" opacity="0.7"/>
+                            <rect x="62" y="85" width="30" height="5" fill="#ef4444" opacity="0.5"/>
+                            <rect x="64" y="90" width="30" height="5" fill="#ef4444" opacity="0.3"/>
+                        </svg>
+                    </div>
+                    <h3 style="color: #dc2626;">Drowning in Paperwork</h3>
+                    <ul style="color: #7f1d1d; font-size: 18px; list-style: none; padding-left: 0;">
+                        <li>✗ Same data entered 5+ times</li>
+                        <li>✗ Manual IEP tracking</li>
+                        <li>✗ Paper session notes</li>
+                        <li>✗ Lost documentation</li>
+                    </ul>
+                </div>
+                
+                <div class="stress-card">
+                    <div class="stress-icon">
+                        <svg viewBox="0 0 100 100" fill="#ef4444">
+                            <!-- Clock showing late time -->
+                            <circle cx="50" cy="50" r="35" stroke="#ef4444" stroke-width="3" fill="none"/>
+                            <line x1="50" y1="50" x2="50" y2="25" stroke="#ef4444" stroke-width="3"/>
+                            <line x1="50" y1="50" x2="65" y2="50" stroke="#ef4444" stroke-width="3"/>
+                            <!-- Stress marks -->
+                            <path d="M15 20 L25 15" stroke="#ef4444" stroke-width="2"/>
+                            <path d="M85 20 L75 15" stroke="#ef4444" stroke-width="2"/>
+                            <path d="M15 80 L25 85" stroke="#ef4444" stroke-width="2"/>
+                            <path d="M85 80 L75 85" stroke="#ef4444" stroke-width="2"/>
+                            <!-- Warning sign -->
+                            <text x="48" y="55" font-size="20" fill="#ef4444">!</text>
+                        </svg>
+                    </div>
+                    <h3 style="color: #dc2626;">After-Hours Documentation</h3>
+                    <ul style="color: #7f1d1d; font-size: 18px; list-style: none; padding-left: 0;">
+                        <li>✗ 2+ hours after work</li>
+                        <li>✗ Weekend catch-up</li>
+                        <li>✗ Delayed billing</li>
+                        <li>✗ Compliance risks</li>
+                    </ul>
+                </div>
+                
+                <div class="stress-card">
+                    <div class="stress-icon">
+                        <svg viewBox="0 0 100 100" fill="#ef4444">
+                            <!-- Multiple system icons -->
+                            <rect x="10" y="10" width="25" height="20" rx="3" fill="#ef4444"/>
+                            <rect x="65" y="10" width="25" height="20" rx="3" fill="#ef4444"/>
+                            <rect x="10" y="70" width="25" height="20" rx="3" fill="#ef4444"/>
+                            <rect x="65" y="70" width="25" height="20" rx="3" fill="#ef4444"/>
+                            <!-- Tangled lines between systems -->
+                            <path d="M35 20 Q50 40, 65 20" stroke="#ef4444" stroke-width="2" fill="none"/>
+                            <path d="M35 80 Q50 60, 65 80" stroke="#ef4444" stroke-width="2" fill="none"/>
+                            <path d="M20 30 Q20 50, 20 70" stroke="#ef4444" stroke-width="2" fill="none"/>
+                            <path d="M80 30 Q80 50, 80 70" stroke="#ef4444" stroke-width="2" fill="none"/>
+                            <!-- Question mark in center -->
+                            <text x="45" y="55" font-size="20" fill="#ef4444">?</text>
+                        </svg>
+                    </div>
+                    <h3 style="color: #dc2626;">System Chaos</h3>
+                    <ul style="color: #7f1d1d; font-size: 18px; list-style: none; padding-left: 0;">
+                        <li>✗ EdPlan disconnected</li>
+                        <li>✗ Realtime not syncing</li>
+                        <li>✗ Excel for scheduling</li>
+                        <li>✗ Email for approvals</li>
+                    </ul>
+                </div>
+                
+                <div class="stress-card">
+                    <div class="stress-icon">
+                        <svg viewBox="0 0 100 100" fill="#ef4444">
+                            <!-- Dollar signs falling -->
+                            <text x="20" y="30" font-size="20" fill="#ef4444" opacity="0.3">$</text>
+                            <text x="50" y="40" font-size="20" fill="#ef4444" opacity="0.5">$</text>
+                            <text x="70" y="25" font-size="20" fill="#ef4444" opacity="0.4">$</text>
+                            <!-- Down arrow -->
+                            <path d="M50 50 L50 80" stroke="#ef4444" stroke-width="4"/>
+                            <path d="M35 65 L50 80 L65 65" stroke="#ef4444" stroke-width="4" fill="none"/>
+                        </svg>
+                    </div>
+                    <h3 style="color: #dc2626;">Revenue Loss</h3>
+                    <ul style="color: #7f1d1d; font-size: 18px; list-style: none; padding-left: 0;">
+                        <li>✗ Missed billing</li>
+                        <li>✗ Rejected claims</li>
+                        <li>✗ 30% fewer sessions</li>
+                        <li>✗ Audit failures</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px; padding: 20px; background: #fef2f2; border-radius: 10px;">
+                <p style="font-size: 28px; color: #dc2626; font-weight: bold; margin: 0;">
+                    Result: 68% of therapists report burnout from administrative burden
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 3: The Solution -->
+        <div class="slide">
+            <div class="slide-number">3</div>
+            <h2>Introducing TherapySync: Your Complete Solution</h2>
+            <p style="font-size: 22px; color: #667eea;">One platform that connects everything and everyone</p>
+            
+            <div style="display: flex; justify-content: center; margin: 40px 0;">
+                <svg viewBox="0 0 600 400" style="max-width: 100%;">
+                    <!-- Central Platform -->
+                    <rect x="200" y="150" width="200" height="100" rx="20" fill="#667eea"/>
+                    <text x="300" y="195" font-size="20" fill="white" text-anchor="middle" font-weight="bold">TherapySync</text>
+                    <text x="300" y="215" font-size="14" fill="white" text-anchor="middle">Central Platform</text>
+                    
+                    <!-- EdPlan Integration -->
+                    <rect x="50" y="50" width="120" height="60" rx="10" fill="#10b981"/>
+                    <text x="110" y="85" font-size="16" fill="white" text-anchor="middle">EdPlan</text>
+                    
+                    <!-- Realtime Integration -->
+                    <rect x="430" y="50" width="120" height="60" rx="10" fill="#10b981"/>
+                    <text x="490" y="85" font-size="16" fill="white" text-anchor="middle">Realtime</text>
+                    
+                    <!-- Therapists -->
+                    <circle cx="100" cy="330" r="40" fill="#f59e0b"/>
+                    <text x="100" y="335" font-size="14" fill="white" text-anchor="middle">Therapists</text>
+                    
+                    <!-- Districts -->
+                    <circle cx="300" cy="330" r="40" fill="#ef4444"/>
+                    <text x="300" y="335" font-size="14" fill="white" text-anchor="middle">Districts</text>
+                    
+                    <!-- Billing -->
+                    <circle cx="500" cy="330" r="40" fill="#8b5cf6"/>
+                    <text x="500" y="335" font-size="14" fill="white" text-anchor="middle">Billing</text>
+                    
+                    <!-- Connection Lines -->
+                    <line x1="170" y1="90" x2="250" y2="150" stroke="#10b981" stroke-width="3"/>
+                    <line x1="430" y1="90" x2="350" y2="150" stroke="#10b981" stroke-width="3"/>
+                    <line x1="130" y1="300" x2="250" y2="250" stroke="#f59e0b" stroke-width="3"/>
+                    <line x1="300" y1="290" x2="300" y2="250" stroke="#ef4444" stroke-width="3"/>
+                    <line x1="470" y1="300" x2="350" y2="250" stroke="#8b5cf6" stroke-width="3"/>
+                    
+                    <!-- API Labels -->
+                    <text x="190" y="115" font-size="12" fill="#667eea">Direct API</text>
+                    <text x="380" y="115" font-size="12" fill="#667eea">Direct API</text>
+                    
+                    <!-- Feature bubbles -->
+                    <circle cx="200" cy="200" r="8" fill="#22c55e"/>
+                    <circle cx="220" cy="200" r="8" fill="#22c55e"/>
+                    <circle cx="240" cy="200" r="8" fill="#22c55e"/>
+                    <circle cx="360" cy="200" r="8" fill="#22c55e"/>
+                    <circle cx="380" cy="200" r="8" fill="#22c55e"/>
+                    <circle cx="400" cy="200" r="8" fill="#22c55e"/>
+                </svg>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3>✓ Seamless Integration</h3>
+                    <p>Direct API connections to EdPlan and Realtime - no duplicate entry ever</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>✓ Real-time Documentation</h3>
+                    <p>Complete session notes in 2 minutes with voice-to-text and smart templates</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>✓ Automated Compliance</h3>
+                    <p>FERPA, HIPAA, and SEMI/Medicaid documentation handled automatically</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>✓ Instant Billing</h3>
+                    <p>Generate accurate invoices instantly, track against IEP prescriptions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: How It Works - Therapist Workflow -->
+        <div class="slide">
+            <div class="slide-number">4</div>
+            <h2>A Day in the Life with TherapySync</h2>
+            <p style="font-size: 20px;">See how Sarah, a speech therapist, transforms her workday</p>
+            
+            <div class="workflow-comparison">
+                <div class="workflow-column">
+                    <div class="workflow-title old-workflow">Before TherapySync (8 hours)</div>
+                    <div class="timeline-step">
+                        <div class="timeline-line old-line"></div>
+                        <div class="timeline-dot old-dot"></div>
+                        <div>
+                            <strong>7:00 AM</strong> - Check 3 different systems for schedule
+                            <p style="font-size: 14px; color: #dc2626;">Time wasted: 20 min</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-line old-line"></div>
+                        <div class="timeline-dot old-dot"></div>
+                        <div>
+                            <strong>8:00 AM</strong> - Print IEPs, session forms
+                            <p style="font-size: 14px; color: #dc2626;">Time wasted: 15 min</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-line old-line"></div>
+                        <div class="timeline-dot old-dot"></div>
+                        <div>
+                            <strong>12:00 PM</strong> - Handwrite session notes
+                            <p style="font-size: 14px; color: #dc2626;">Time wasted: 45 min</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-line old-line"></div>
+                        <div class="timeline-dot old-dot"></div>
+                        <div>
+                            <strong>3:00 PM</strong> - Enter data into EdPlan
+                            <p style="font-size: 14px; color: #dc2626;">Time wasted: 30 min</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-dot old-dot"></div>
+                        <div>
+                            <strong>5:00 PM</strong> - Take paperwork home
+                            <p style="font-size: 14px; color: #dc2626;">After hours: 2+ hours</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="workflow-column">
+                    <div class="workflow-title new-workflow">With TherapySync (5.5 hours)</div>
+                    <div class="timeline-step">
+                        <div class="timeline-line new-line"></div>
+                        <div class="timeline-dot new-dot"></div>
+                        <div>
+                            <strong>7:00 AM</strong> - Open app, see optimized route
+                            <p style="font-size: 14px; color: #16a34a;">Time saved: 20 min ✓</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-line new-line"></div>
+                        <div class="timeline-dot new-dot"></div>
+                        <div>
+                            <strong>8:00 AM</strong> - IEPs auto-loaded on tablet
+                            <p style="font-size: 14px; color: #16a34a;">Time saved: 15 min ✓</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-line new-line"></div>
+                        <div class="timeline-dot new-dot"></div>
+                        <div>
+                            <strong>12:00 PM</strong> - Voice notes, 2 min per session
+                            <p style="font-size: 14px; color: #16a34a;">Time saved: 35 min ✓</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-line new-line"></div>
+                        <div class="timeline-dot new-dot"></div>
+                        <div>
+                            <strong>3:00 PM</strong> - Auto-sync to all systems
+                            <p style="font-size: 14px; color: #16a34a;">Time saved: 30 min ✓</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="timeline-dot new-dot"></div>
+                        <div>
+                            <strong>3:30 PM</strong> - Go home, work is DONE!
+                            <p style="font-size: 14px; color: #16a34a;">Life restored: Priceless ✓</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <div style="display: inline-block; padding: 20px 40px; background: linear-gradient(135deg, #10b98120, #22c55e20); border: 2px solid #22c55e; border-radius: 15px;">
+                    <p style="font-size: 32px; color: #16a34a; font-weight: bold; margin: 0;">
+                        2.5 Hours Saved Every Day = 12.5 Hours/Week = 500 Hours/Year
+                    </p>
+                    <p style="font-size: 20px; color: #059669; margin-top: 10px;">
+                        That's 62 extra work days per therapist per year!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: ROI & Benefits -->
+        <div class="slide">
+            <div class="slide-number">5</div>
+            <h2>The TherapySync Advantage: Proven ROI</h2>
+            <p style="font-size: 22px;">Real results from 50+ agencies across New Jersey</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px;">
+                <div style="text-align: center; padding: 30px; background: #f0fdf4; border-radius: 15px; border: 2px solid #22c55e;">
+                    <div class="metric">95%</div>
+                    <h3 style="color: #16a34a;">Time Reduction</h3>
+                    <p>Documentation time cut from hours to minutes</p>
+                </div>
+                
+                <div style="text-align: center; padding: 30px; background: #eff6ff; border-radius: 15px; border: 2px solid #3b82f6;">
+                    <div class="metric" style="color: #3b82f6;">30%</div>
+                    <h3 style="color: #2563eb;">More Billable Hours</h3>
+                    <p>See more students, increase revenue immediately</p>
+                </div>
+                
+                <div style="text-align: center; padding: 30px; background: #fef3c7; border-radius: 15px; border: 2px solid #f59e0b;">
+                    <div class="metric" style="color: #f59e0b;">100%</div>
+                    <h3 style="color: #d97706;">Compliance Rate</h3>
+                    <p>Never fail an audit again</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #667eea10, #764ba210); border-radius: 15px;">
+                <h3>Financial Impact for a 25-Therapist Agency:</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 20px;">
+                    <div>
+                        <h4 style="color: #667eea; margin-bottom: 15px;">Immediate Gains:</h4>
+                        <ul style="font-size: 18px; line-height: 1.8;">
+                            <li><strong>$312,500</strong> - Additional billable revenue/year</li>
+                            <li><strong>$125,000</strong> - Reduced overtime costs</li>
+                            <li><strong>$48,000</strong> - Eliminated rejected claims</li>
+                            <li><strong>$35,000</strong> - Reduced turnover costs</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="color: #667eea; margin-bottom: 15px;">Strategic Benefits:</h4>
+                        <ul style="font-size: 18px; line-height: 1.8;">
+                            <li>Win more district contracts</li>
+                            <li>Scale without adding admin staff</li>
+                            <li>Perfect audit scores</li>
+                            <li>Happier therapists = better outcomes</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px; padding: 15px; background: white; border-radius: 10px;">
+                    <p style="font-size: 28px; font-weight: bold; color: #16a34a; margin: 0;">
+                        Total Annual ROI: $520,500 | Investment: $30,000 | Return: 17.3x
+                    </p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: #fef3c7; border-radius: 10px; border-left: 5px solid #f59e0b;">
+                <p style="font-size: 18px; font-style: italic; margin: 0;">
+                    "TherapySync paid for itself in the first month. We're seeing 30% more students with the same staff."
+                    <br><strong>- Jennifer Martinez, Director, ABC Therapy Services</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Call to Action -->
+        <div class="slide">
+            <div class="slide-number">6</div>
+            <h2 style="font-size: 48px; color: #667eea;">Ready to Transform Your Agency?</h2>
+            <p style="font-size: 24px;">Join 50+ agencies already saving 95% of documentation time</p>
+            
+            <div style="margin-top: 40px;">
+                <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #667eea10, #764ba210); border-radius: 20px;">
+                    <h3 style="font-size: 32px; margin-bottom: 30px;">Three Simple Steps to Get Started:</h3>
+                    
+                    <div class="process-diagram">
+                        <div class="process-step">
+                            <div class="process-icon" style="background: #667eea; color: white;">
+                                <span style="font-size: 36px; font-weight: bold;">1</span>
+                            </div>
+                            <h4>Schedule Demo</h4>
+                            <p style="font-size: 16px;">See TherapySync in action<br>30-minute personalized demo</p>
+                        </div>
+                        
+                        <div class="arrow"></div>
+                        
+                        <div class="process-step">
+                            <div class="process-icon" style="background: #667eea; color: white;">
+                                <span style="font-size: 36px; font-weight: bold;">2</span>
+                            </div>
+                            <h4>Free Trial</h4>
+                            <p style="font-size: 16px;">30 days risk-free<br>Full implementation support</p>
+                        </div>
+                        
+                        <div class="arrow"></div>
+                        
+                        <div class="process-step">
+                            <div class="process-icon" style="background: #667eea; color: white;">
+                                <span style="font-size: 36px; font-weight: bold;">3</span>
+                            </div>
+                            <h4>Go Live</h4>
+                            <p style="font-size: 16px;">Full deployment in 5 days<br>Training included</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                <div style="padding: 30px; background: #f0fdf4; border-radius: 15px;">
+                    <h3 style="color: #16a34a;">✓ What's Included:</h3>
+                    <ul style="font-size: 18px; line-height: 1.8;">
+                        <li>Complete platform access for all therapists</li>
+                        <li>EdPlan & Realtime integration</li>
+                        <li>Unlimited training & support</li>
+                        <li>Mobile apps (iOS & Android)</li>
+                        <li>Custom workflows for your agency</li>
+                        <li>Data migration from current systems</li>
+                    </ul>
+                </div>
+                
+                <div style="padding: 30px; background: #fef2f2; border-radius: 15px;">
+                    <h3 style="color: #dc2626;">⏰ Limited Time Offer:</h3>
+                    <p style="font-size: 20px; font-weight: bold; color: #dc2626; margin-bottom: 20px;">
+                        First 10 Agencies This Month:
+                    </p>
+                    <ul style="font-size: 18px; line-height: 1.8;">
+                        <li><strong>50% OFF</strong> first 3 months</li>
+                        <li><strong>FREE</strong> data migration ($5,000 value)</li>
+                        <li><strong>FREE</strong> custom training program</li>
+                        <li><strong>Priority</strong> implementation queue</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#" class="cta-button">Schedule Your Demo Today</a>
+                <p style="margin-top: 20px; font-size: 18px;">
+                    Or call us directly: <strong style="color: #667eea; font-size: 24px;">(973) 555-0100</strong>
+                </p>
+                <p style="margin-top: 10px; color: #718096;">
+                    No credit card required • 30-day free trial • Cancel anytime
+                </p>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 20px; background: #f0f4f8; border-radius: 10px; text-align: center;">
+                <p style="font-size: 16px; margin: 0;">
+                    <strong>www.therapysync.com</strong> | <strong>support@therapysync.com</strong> | <strong>Newark, New Jersey</strong>
+                </p>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>
